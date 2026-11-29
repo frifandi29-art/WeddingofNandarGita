@@ -59,7 +59,7 @@ const CONFIG = {
 
   // Kolom ucapan & doa (komentar tamu). Panduan pemasangan: PANDUAN-KOMENTAR.md
   comments: {
-    endpoint: "",      // URL Web App Google Apps Script. Jika kosong, komentar hanya tersimpan di browser ini (mode uji coba)
+    endpoint: "https://script.google.com/macros/s/AKfycbx7V5TRxoMBHqfiwbLDkFTuUJOr8-YbTddzOGcBmLU_aW95it94OoeoPzuak_3l-_qg/exec",      // URL Web App Google Apps Script. Jika kosong, komentar hanya tersimpan di browser ini (mode uji coba)
     pageSize: 8,       // jumlah ucapan yang ditampilkan per halaman
     cooldownSec: 30    // jeda minimal antar kiriman dari perangkat yang sama
   },
