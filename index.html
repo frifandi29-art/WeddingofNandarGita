@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#FAF6EE">
+  <title>The Wedding of Nandar & Gita</title>
+  <script>document.documentElement.className = 'js';</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="is-locked">
+
+  <!-- Ornamen bunga (dipakai ulang lewat <use>) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="sprig" viewBox="0 0 220 40">
+      <g fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round">
+        <path d="M10 22 C60 6 160 38 210 18"/>
+        <path d="M50 14 C44 4 52 0 58 6 C60 12 56 15 50 14Z"/>
+        <path d="M92 27 C86 37 96 40 101 33 C102 28 98 26 92 27Z"/>
+        <path d="M138 28 C132 38 142 40 147 34 C148 29 144 27 138 28Z"/>
+        <path d="M168 17 C163 7 172 3 177 10 C178 15 174 18 168 17Z"/>
+        <circle cx="110" cy="21" r="3.2"/>
+      </g>
+    </symbol>
+  </svg>
+
+  <!-- A. Opening cover -->
+  <section id="cover" class="cover" aria-label="Sampul undangan">
+    <img id="cover-img" class="cover__bg" alt="" data-w="900" data-h="1400" data-label="Foto sampul">
+    <div class="cover__body">
+      <svg class="sprig" aria-hidden="true"><use href="#sprig"/></svg>
+      <p class="kicker">The Wedding of</p>
+      <h1 class="cover__names" id="cover-names"></h1>
+      <p class="cover__date" id="cover-date"></p>
+      <div class="cover__guest">
+        <p>Kepada Yth. Bapak/Ibu/Saudara/i</p>
+        <p class="cover__guest-name" id="guest-name">Tamu Undangan</p>
+      </div>
+      <button type="button" class="btn btn--light" id="open">Buka Undangan</button>
+    </div>
+  </section>
+
+  <!-- M. Navigasi (atas di desktop, bawah di mobile) -->
+  <nav class="nav" id="nav" aria-label="Navigasi utama">
+    <a href="#beranda">Beranda</a>
+    <a href="#mempelai">Mempelai</a>
+    <a href="#acara">Acara</a>
+    <a href="#galeri">Galeri</a>
+    <a href="#rsvp">RSVP</a>
+    <a href="#ucapan">Ucapan</a>
+  </nav>
+
+  <!-- L. Tombol musik -->
+  <button type="button" class="music" id="music" aria-label="Putar musik" aria-pressed="false">
+    <span class="music__bars" aria-hidden="true"><i></i><i></i><i></i></span>
+  </button>
+
+  <main>
+    <!-- B. Hero -->
+    <section id="beranda" class="hero">
+      <p class="kicker rv">The Wedding of</p>
+      <div class="arch rv"><img id="hero-img" alt="Foto pasangan" data-w="800" data-h="1000" data-label="Foto pasangan"></div>
+      <h2 class="hero__names rv" id="hero-names"></h2>
+      <p class="hero__date rv" id="hero-date"></p>
+      <svg class="sprig rv" aria-hidden="true"><use href="#sprig"/></svg>
+    </section>
+
+    <!-- C. Ayat / kutipan -->
+    <section id="ayat" class="section section--sage">
+      <blockquote class="quote rv">
+        <p id="quote-text"></p>
+        <footer id="quote-ref"></footer>
+      </blockquote>
+    </section>
+
+    <!-- D. Profil mempelai -->
+    <section id="mempelai" class="section">
+      <h2 class="title rv">Mempelai</h2>
+      <div class="couple" id="couple"></div>
+    </section>
+
+    <!-- E. Countdown -->
+    <section id="countdown" class="section section--beige">
+      <h2 class="title rv">Menuju Hari Bahagia</h2>
+      <div class="count rv" id="count" role="timer" aria-live="off"></div>
+      <p class="count__done" id="count-done" hidden>Acara pernikahan telah berlangsung. Terima kasih atas doa dan kehadiran Anda.</p>
+    </section>
+
+    <!-- F. Detail acara -->
+    <section id="acara" class="section">
+      <h2 class="title rv">Detail Acara</h2>
+      <div class="events" id="events"></div>
+    </section>
+
+    <!-- G. Galeri -->
+    <section id="galeri" class="section section--beige">
+      <h2 class="title rv">Galeri</h2>
+      <div class="gallery" id="gallery"></div>
+    </section>
+
+    <!-- H. Love story -->
+    <section id="cerita" class="section">
+      <h2 class="title rv">Kisah Kami</h2>
+      <ol class="timeline" id="timeline"></ol>
+    </section>
+
+    <!-- I. Hadiah digital -->
+    <section id="hadiah" class="section section--sage">
+      <h2 class="title rv">Hadiah Pernikahan</h2>
+      <p class="lead rv" id="gift-intro"></p>
+      <div class="gifts" id="gifts"></div>
+    </section>
+
+    <!-- J. RSVP -->
+    <section id="rsvp" class="section">
+      <h2 class="title rv">Konfirmasi Kehadiran</h2>
+      <form class="form rv" id="rsvp-form" novalidate>
+        <div class="field">
+          <label for="f-name">Nama</label>
+          <input id="f-name" name="name" type="text" autocomplete="name" maxlength="80" required>
+          <p class="err" data-for="name" role="alert"></p>
+        </div>
+        <fieldset class="field">
+          <legend>Kehadiran</legend>
+          <div class="seg">
+            <label><input type="radio" name="status" value="Hadir"><span>Hadir</span></label>
+            <label><input type="radio" name="status" value="Tidak Hadir"><span>Tidak Hadir</span></label>
+            <label><input type="radio" name="status" value="Masih Ragu"><span>Masih Ragu</span></label>
+          </div>
+          <p class="err" data-for="status" role="alert"></p>
+        </fieldset>
+        <div class="field">
+          <label for="f-guests">Jumlah tamu</label>
+          <input id="f-guests" name="guests" type="number" min="1" max="10" value="1" inputmode="numeric">
+          <p class="err" data-for="guests" role="alert"></p>
+        </div>
+        <div class="field">
+          <label for="f-message">Ucapan dan doa</label>
+          <textarea id="f-message" name="message" rows="4" maxlength="500"></textarea>
+          <p class="err" data-for="message" role="alert"></p>
+        </div>
+        <button type="submit" class="btn" id="rsvp-btn">Kirim konfirmasi</button>
+        <p class="form__status" id="rsvp-status" role="status"></p>
+      </form>
+    </section>
+
+    <!-- J2. Ucapan & doa (komentar tamu) -->
+    <section id="ucapan" class="section section--beige">
+      <h2 class="title rv">Ucapan &amp; Doa</h2>
+      <p class="lead rv">Tinggalkan ucapan dan doa terbaik untuk kedua mempelai. Semua tamu dapat membacanya di sini.</p>
+
+      <form class="form rv" id="comment-form" novalidate>
+        <div class="field">
+          <label for="c-name">Nama</label>
+          <input id="c-name" name="name" type="text" autocomplete="name" maxlength="60" required>
+          <p class="err" data-cfor="name" role="alert"></p>
+        </div>
+        <div class="field">
+          <label for="c-message">Ucapan dan doa</label>
+          <textarea id="c-message" name="message" rows="4" maxlength="300" required></textarea>
+          <p class="field__count" id="c-count" aria-hidden="true">0 / 300</p>
+          <p class="err" data-cfor="message" role="alert"></p>
+        </div>
+        <!-- Kolom jebakan untuk bot: jangan diisi -->
+        <div class="hp" aria-hidden="true">
+          <label for="c-website">Website</label>
+          <input id="c-website" name="website" type="text" tabindex="-1" autocomplete="off">
+        </div>
+        <button type="submit" class="btn" id="comment-btn">Kirim ucapan</button>
+        <p class="form__status" id="comment-status" role="status"></p>
+      </form>
+
+      <div class="wishes" id="wishes">
+        <p class="wishes__count" id="wishes-count" aria-live="polite"></p>
+        <ul class="wishes__list" id="wishes-list"></ul>
+        <p class="wishes__state" id="wishes-state" role="status">Memuat ucapan&hellip;</p>
+        <div class="wishes__actions">
+          <button type="button" class="btn btn--ghost" id="wishes-more" hidden>Lihat ucapan lainnya</button>
+          <button type="button" class="btn btn--ghost" id="wishes-retry" hidden>Coba lagi</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- K. Penutup -->
+    <section id="penutup" class="section closing">
+      <svg class="sprig rv" aria-hidden="true"><use href="#sprig"/></svg>
+      <p class="lead rv" id="closing-text"></p>
+      <p class="closing__names rv" id="closing-names"></p>
+      <p class="rv" id="closing-date"></p>
+    </section>
+  </main>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Foto galeri" hidden>
+    <button type="button" class="lightbox__close" id="lb-close" aria-label="Tutup">&times;</button>
+    <img id="lb-img" alt="">
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
