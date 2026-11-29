@@ -53,13 +53,13 @@ const CONFIG = {
   },
   music: { src: "music1.mp3" }, // taruh file audio Anda di sini
   rsvp: {
-    endpoint: "https://script.google.com/macros/s/AKfycbz9ILMFjYQaOKXKN5LCxENV4XkA9ssjDgxm4RVIygl3oNm1PfDjFoYmBLHGVvkx93tcoQ/exec",      // URL Google Apps Script / endpoint backend. Lihat README.md
+    endpoint: "",      // URL Google Apps Script / endpoint backend. Lihat README.md
     whatsapp: "682295268715"       // cadangan tanpa backend, format 628123456789. Boleh dikosongkan
   },
 
   // Kolom ucapan & doa (komentar tamu). Panduan pemasangan: PANDUAN-KOMENTAR.md
   comments: {
-    endpoint: "https://script.google.com/macros/s/AKfycbx7V5TRxoMBHqfiwbLDkFTuUJOr8-YbTddzOGcBmLU_aW95it94OoeoPzuak_3l-_qg/exec",      // URL Web App Google Apps Script. Jika kosong, komentar hanya tersimpan di browser ini (mode uji coba)
+    endpoint: "",      // URL Web App Google Apps Script. Jika kosong, komentar hanya tersimpan di browser ini (mode uji coba)
     pageSize: 8,       // jumlah ucapan yang ditampilkan per halaman
     cooldownSec: 30    // jeda minimal antar kiriman dari perangkat yang sama
   },
@@ -282,13 +282,12 @@ function setupRSVP() {
 
   function validate(d) {
     let ok = true;
-    ["name", "status", "guests", "message"].forEach(k => setErr(k, ""));
+    ["name", "status", "guests"].forEach(k => setErr(k, ""));
     if (d.name.length < 2) { setErr("name", "Isi nama minimal 2 huruf."); ok = false; }
     if (!d.status) { setErr("status", "Pilih status kehadiran."); ok = false; }
     if (d.status && d.status !== "Tidak Hadir" && !(Number.isInteger(d.guests) && d.guests >= 1 && d.guests <= 10)) {
       setErr("guests", "Jumlah tamu harus 1 sampai 10."); ok = false;
     }
-    if (d.message.length > 500) { setErr("message", "Ucapan maksimal 500 karakter."); ok = false; }
     return ok;
   }
 
@@ -298,8 +297,7 @@ function setupRSVP() {
     const d = {
       name: String(fd.get("name") || "").trim(),
       status: fd.get("status") || "",
-      guests: Number(fd.get("guests")),
-      message: String(fd.get("message") || "").trim()
+      guests: Number(fd.get("guests"))
     };
     if (d.status === "Tidak Hadir") d.guests = 0;
     if (!validate(d)) { say("Periksa kembali isian yang ditandai.", "bad"); return; }
@@ -318,7 +316,7 @@ function setupRSVP() {
         say("Konfirmasi gagal terkirim. Coba lagi beberapa saat.", "bad");
       } finally { btn.disabled = false; }
     } else if (whatsapp) {
-      const text = `Halo, saya ${d.name}. Konfirmasi kehadiran: ${d.status}${d.guests ? ` (${d.guests} orang)` : ""}.${d.message ? `\nUcapan: ${d.message}` : ""}`;
+      const text = `Halo, saya ${d.name}. Konfirmasi kehadiran: ${d.status}${d.guests ? ` (${d.guests} orang)` : ""}.`;
       window.open(`https://wa.me/${whatsapp}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
       say("WhatsApp dibuka. Tekan kirim di WhatsApp untuk menyelesaikan konfirmasi.", "ok");
     } else {
