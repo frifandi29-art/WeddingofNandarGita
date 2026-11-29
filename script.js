@@ -8,7 +8,7 @@ const CONFIG = {
   groom: {
     full: "Nandar Suryana", nick: "Nandar",
     parents: "Putra dari Bapak Ade Nirwana & Ibu Suwarni",
-    photo: "assets/nandar.jpg", instagram: "https://www.instagram.com/nndrsryna?mdxt=MXc0ZzE2OHltdHEzdw=="
+    photo: "foto/nandar.jpg", instagram: "https://www.instagram.com/nndrsryna?mdxt=MXc0ZzE2OHltdHEzdw=="
   },
   bride: {
     full: "Gita Puspita", nick: "Gita",
