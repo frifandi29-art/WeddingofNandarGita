@@ -3,7 +3,7 @@
    ===================================================== */
 const CONFIG = {
   // Foto: letakkan file di folder assets/. Jika file tidak ada, placeholder tampil otomatis.
-  coverPhoto: "foto/FOTO/cover.jpeg",
+  coverPhoto: "foto/cover(1).jpeg",
   heroPhoto: "foto/FOTO/cover.jpeg",
   groom: {
     full: "Nandar Suryana", nick: "Nandar",
