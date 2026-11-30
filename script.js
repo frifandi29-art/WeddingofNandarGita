@@ -53,7 +53,7 @@ const CONFIG = {
   },
   music: { src: "music1.mp3" }, // taruh file audio Anda di sini
   rsvp: {
-    endpoint: "",      // URL Google Apps Script / endpoint backend. Lihat README.md
+    endpoint: "https://script.google.com/macros/s/AKfycbx424v_bGyDD1fgu6ymP2Se273GsZk7x0P6rKOK9wmW3lKuZltW7iWXvLZ4SwkcV19SwA/exec",      // URL Google Apps Script / endpoint backend. Lihat README.md
     whatsapp: "682295268715"       // cadangan tanpa backend, format 628123456789. Boleh dikosongkan
   },
 
