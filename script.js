@@ -22,13 +22,13 @@ const CONFIG = {
       title: "Akad Nikah",
       start: "2026-12-16T07:00:00+07:00", end: "2026-12-16T10:00:00+07:00",
       venue: "Rumah mempelai Wanita", address: "Kecamatan Puspahiang Desa Cimanggu Kampung Ciseer",
-      mapUrl: "https://maps.app.goo.gl/G2yicbdjMz1J7jFBA" // kosongkan agar dibuat otomatis dari nama tempat + alamat, atau isi link Google Maps sendiri
+      mapUrl: "https://maps.app.goo.gl/ccBiMTF9gzagBKnG9?g_st=aw" // kosongkan agar dibuat otomatis dari nama tempat + alamat, atau isi link Google Maps sendiri
     },
     {
       title: "Resepsi Pernikahan",
       start: "2026-12-16T09:00:00+07:00", end: "2026-12-16T14:00:00+07:00",
       venue: "Rumah mempelai Wanita", address: "Kecamatan Puspahiang Desa Cimanggu Kampung Ciseer",
-      mapUrl: "https://maps.app.goo.gl/G2yicbdjMz1J7jFBA"
+      mapUrl: "https://maps.app.goo.gl/ccBiMTF9gzagBKnG9?g_st=aw"
     }
   ],
   quote: {
